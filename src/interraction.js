@@ -17,7 +17,7 @@ function interaction(parent) {
         timer: 500
     };
 
-    parent.$on('interact.send', function(stack) {
+    parent.$on('interact.send', function (stack) {
         self.sendEvent('interaction.stack.received', {
             user: parent.options.id,
             stack: stack
@@ -30,7 +30,7 @@ function interaction(parent) {
 
 };
 
-interaction.prototype.connect = function() {
+interaction.prototype.connect = function () {
     this.sendEvent('connect.child', {
         user: this._options.id,
         stack: this._options
@@ -38,16 +38,16 @@ interaction.prototype.connect = function() {
     return this;
 };
 
-interaction.prototype.createChildFrame = function(obj, dropZone) {
+interaction.prototype.createChildFrame = function (obj, dropZone) {
     this._childFrames[obj.user] = new Sketch(obj.stack, dropZone);
     return this._childFrames[obj.user];
 };
 
-interaction.prototype.destroyFrame = function(id) {
+interaction.prototype.destroyFrame = function (id) {
     delete this._childFrames[id];
 };
 
-interaction.prototype.sendEvent = function(evName, stack) {
+interaction.prototype.sendEvent = function (evName, stack) {
     var self = this,
         options = this.ajax.post;
     options.data = {
@@ -61,12 +61,12 @@ interaction.prototype.sendEvent = function(evName, stack) {
     }
 };
 
-interaction.prototype.watch = function() {
+interaction.prototype.watch = function () {
     var self = this;
     // start our watch
     if (!this.socketEnabled) {
         console.log('-- starting web :http long poll---');
-        setInterval(function() {
+        setInterval(function () {
             self.getEvents();
         }, this.ajax.timer);
     }
@@ -76,10 +76,10 @@ interaction.prototype.watch = function() {
     return this;
 };
 
-interaction.prototype.getEvents = function() {
+interaction.prototype.getEvents = function () {
     var options = this.ajax.get,
         self = this;
-    var onEventReceived = function(response) {
+    var onEventReceived = function (response) {
         self.trigger(response.type, response.payload);
     };
 
@@ -91,21 +91,30 @@ interaction.prototype.getEvents = function() {
     }
 };
 
-interaction.prototype.draw = function(obj) {
-    var _userFrame = this._childFrames[obj.user],
-        _self = this;
+interaction.prototype.draw = function (obj) {
+    var _userFrame = this._childFrames[obj.user];
     if (!_userFrame) {
         return;
     }
 
-    obj.stack.forEach(function(item) {
+    obj.stack.forEach(function (item) {
         Sketch[item.event].apply(_userFrame, item.arg);
     });
 };
 
-interaction.prototype.disconnect = function() {
+interaction.prototype.disconnect = function () {
     return this;
 };
 
-interaction.prototype.$on = $on;
-interaction.prototype.trigger = trigger;
+interaction.prototype.$on = function (evName, fn) {
+    this._events[evName] = fn;
+    return this;
+};
+
+interaction.prototype.trigger = function (evName, arg) {
+    if (this._events[evName]) {
+        this._events[evName].call(this._events[evName], arg);
+    }
+
+    return this;
+};

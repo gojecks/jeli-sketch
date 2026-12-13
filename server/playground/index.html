@@ -5,15 +5,18 @@
     <!-- <meta http-equiv="Content-Security-Policy" content="default-src *; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'"> -->
     <meta name="format-detection" content="telephone=no">
     <meta name="msapplication-tap-highlight" content="no">
-    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width">
+    <meta name="viewport"
+        content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width">
     <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <META http-equiv="X-UA-Compatible" content="IE=8">
     <TITLE>Drawing Page</TITLE>
     <!-- <script src="https://unpkg.com/jeli.sketch@0.2.0/dist/jeli.sketch.min.js" crossorigin></script> -->
     <!-- <script src="../../dist/jeli.sketch.min.js"></script> -->
     <script src="../jeli.sketch.min.js"></script>
-    <link href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" rel="stylesheet" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" rel="stylesheet"
+        integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
     <script src="../socket.io/socket.io.js"></script>
 </HEAD>
 <style>
@@ -25,21 +28,25 @@
         background: #fff;
         left: 0px;
     }
-    
+
     .page_drop .title {
         padding: 10px;
         background-color: #DDD;
         color: #000;
         text-align: center;
     }
-    
+
     .page_drop #drawingBoard {
         width: 100%;
         height: 80vh;
-        border: 1px solid #AAA;
+        border: 4px solid #AAA;
         margin: 0px auto;
     }
-    
+
+    .page_drop .drawingBoardContainer {
+        height: 85vh;
+    }
+
     .connectWrapper {
         position: relative;
         margin-top: 25%
@@ -52,27 +59,51 @@
             <div class="title">
                 <h1 id="connectorName"></h1>
             </div>
-            <div id="drawingBoard"></div>
-            <div class="row ">
-                <div class="col-sm-10 col-sm-offset-1">
-                    <button class="btn btn-default" onclick="drawingBoard.colorPicker()"><span class="fa fa-palette"></span></button>
-                    <select onchange="drawingBoard.setPenSize(this.value)" id="_sizePicker"></select>
-                    <button class="btn btn-default" onclick="drawingBoard.drawArrow('T')"><span class="fa fa-long-arrow-alt-left"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.drawArrow('TB')"><span class="fa fa-arrows-alt-h"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.drawArrow('B')"><span class="fa fa-long-arrow-alt-right"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.freeHand()"><span class="fa fa-pen-alt"></span></button>
-                    <button class="btn btn-default" onclick="text()"><span class="fa fa-font"></span></button>
-                    <button class="btn btn-default" onclick="image()"><span class="fa fa-images"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.drawCircle('stroke', 'f')"><span class="fa fa-circle"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.drawRect('stroke')"><span class="fa fa-stop"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.drawLine()"><span class="fa fa-slash"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.eraser()"><span class="fa fa-eraser"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.select()"><span class="fa fa-mouse-pointer"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.dragSelect()"><span class="fa fa-arrows-alt"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.fill(1)"><span class="fa fa-fill"></span></button>
-                    <button class="btn btn-default" onclick="drawingBoard.clear()"><span class="fa fa-trash"></span></button>
-                    <button class="btn btn-default" onclick="undo()"><span class="fa fa-undo"></span></button>
-                    <button class="btn btn-default" onclick="capture()"><span class="fa fa-save"></span></button>
+            <div class="d-flex align-items-center drawingBoardContainer">
+                <div id="drawingBoard"></div>
+            </div>
+            <div class="position-absolute bottom-0 w-100 bg-secondary py-2">
+                <div class="d-flex justify-content-center">
+                    <div class="position-relative">
+                        <div class="input-group">
+                        <button class="btn btn-outline-light" onclick="drawingBoard.colorPicker()"><span
+                                class="fa fa-palette"></span></button>
+                        <select onchange="drawingBoard.setPenSize(this.value)" id="_sizePicker"></select>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.drawArrow('T')"><span
+                                class="fa fa-long-arrow-alt-left"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.drawArrow('TB')"><span
+                                class="fa fa-arrows-alt-h"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.drawArrow('B')"><span
+                                class="fa fa-long-arrow-alt-right"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.freeHand()"><span
+                                class="fa fa-pen-alt"></span></button>
+                        <button class="btn btn-outline-light" onclick="text()"><span
+                                class="fa fa-font"></span></button>
+                        <button class="btn btn-outline-light" onclick="image()"><span
+                                class="fa fa-images"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.drawCircle('stroke', 'f')"><span
+                                class="fa fa-circle"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.drawRect('stroke')"><span
+                                class="fa fa-stop"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.drawLine()"><span
+                                class="fa fa-slash"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.eraser()"><span
+                                class="fa fa-eraser"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.select()"><span
+                                class="fa fa-mouse-pointer"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.dragSelect()"><span
+                                class="fa fa-arrows-alt"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.fill(1)"><span
+                                class="fa fa-fill"></span></button>
+                        <button class="btn btn-outline-light" onclick="drawingBoard.clear()"><span
+                                class="fa fa-trash"></span></button>
+                        <button class="btn btn-outline-light" onclick="undo()"><span
+                                class="fa fa-undo"></span></button>
+                        <button class="btn btn-outline-light" onclick="capture()"><span
+                                class="fa fa-save"></span></button>
+                    </div>
+                    </div>
+                    
                 </div>
             </div>
         </div>
@@ -86,7 +117,9 @@
                     <input id="userName" placeholder="UserName" class="form-control">
                 </div>
                 <div class="col-sm-4 col-sm-offset-4">
-                    <input type="button" id="start" onclick="connectUser()" class="btn btn-primary form-control col-sm-12" placeholder="Please Enter Socket Host" value="Connect">
+                    <input type="button" id="start" onclick="connectUser()"
+                        class="btn btn-primary form-control col-sm-12" placeholder="Please Enter Socket Host"
+                        value="Connect">
                 </div>
             </div>
         </div>

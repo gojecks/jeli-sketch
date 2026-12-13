@@ -95,9 +95,9 @@ CanvasStateMananger.prototype.updateState = function(definition, state) {
     if (!this.selectedState && !state) {
         return;
     }
-    var _this = this;
-    Object.keys(definition).forEach(function(prop) {
-        (_this.selectedState || state)[prop] = definition[prop];
+
+    Object.keys(definition).forEach((prop) => {
+        (this.selectedState || state)[prop] = definition[prop];
     });
 };
 
@@ -115,7 +115,27 @@ CanvasStateMananger.prototype.isSameState = function(stateName) {
  * @param saveCurrentState
  */
 CanvasStateMananger.prototype.setDrawingState = function(stateName, listeners, saveCurrentState) {
-    var _this = this;
+    var addState = () => {
+        // save previous state
+        this.selectedState = null;
+        if (saveCurrentState) {
+            this.previousState = this.drawingState;
+        }
+
+        /**
+         * trigger state change if defined
+         */
+        if (this.drawingState && this.drawingState.onStateChange) {
+            this.drawingState.onStateChange();
+        }
+
+        // change state
+        this.drawingState = {
+            state: stateName,
+            listeners: listeners
+        };
+    };
+    
     if (this.drawingState) {
         if (!this.isSameState(stateName)) {
             // change state
@@ -126,27 +146,6 @@ CanvasStateMananger.prototype.setDrawingState = function(stateName, listeners, s
         }
     } else {
         addState();
-    }
-
-    function addState() {
-        // save previous state
-        _this.selectedState = null;
-        if (saveCurrentState) {
-            _this.previousState = _this.drawingState;
-        }
-
-        /**
-         * trigger state change if defined
-         */
-        if (_this.drawingState && _this.drawingState.onStateChange) {
-            _this.drawingState.onStateChange();
-        }
-
-        // change state
-        _this.drawingState = {
-            state: stateName,
-            listeners: listeners
-        };
     }
 };
 
